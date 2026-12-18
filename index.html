@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Nibishi Labs SpA — desarrollo de software e inteligencia artificial al alcance de la mayoría. ONEchat, Nova y el motor Nova-Akemi01." />
+<link rel="icon" href="data:," />
+<title>Nibishi Labs — Software e IA al alcance de la mayoría</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4fafc;
+    --bg-2:#e8f4f8;
+    --surface:#ffffff;
+    --surface-2:#eef7fa;
+    --ink:#0b2436;
+    --ink-2:#33566b;
+    --muted:#5b7a8d;
+    --line:#cfe3ec;
+    --celeste:#0e8fbf;
+    --celeste-soft:#8fd8f2;
+    --celeste-pale:#dff3fb;
+    --gold:#b9820e;
+    --gold-bright:#e3ac2e;
+    --gold-pale:#fbf0d3;
+    --btn-ink:#ffffff;
+    --shadow:0 18px 44px rgba(11,60,86,.12);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#06141f;
+      --bg-2:#0a1f30;
+      --surface:#0c2233;
+      --surface-2:#0f2a3f;
+      --ink:#ecf7fc;
+      --ink-2:#c3dcea;
+      --muted:#93b4c6;
+      --line:#1d4159;
+      --celeste:#4fc3ea;
+      --celeste-soft:#2f9cc7;
+      --celeste-pale:#10344a;
+      --gold:#e9bc4f;
+      --gold-bright:#f2c95c;
+      --gold-pale:#2c2410;
+      --btn-ink:#06202f;
+      --shadow:0 18px 44px rgba(0,0,0,.38);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important; animation:none !important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:var(--celeste)}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  @media (max-width:560px){.wrap{width:calc(100% - 36px)}}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.08rem;padding:8px 0}
+  .brand svg{flex:none}
+  .nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .nav-links a{
+    color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{background:var(--surface-2);color:var(--ink)}
+  .brand{white-space:nowrap}
+  @media (max-width:640px){
+    .nav-links a{padding:8px 8px;font-size:.92rem}
+    .nav-links a.hide-sm{display:none}
+    .brand{font-size:1rem}
+  }
+  @media (max-width:420px){
+    .nav-links a[href="#compromiso"]{display:none}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg-2),var(--bg));border-bottom:1px solid var(--line)}
+  .hero-in{padding:64px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  @media (max-width:860px){.hero-in{grid-template-columns:1fr;padding:44px 0 44px;gap:30px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--gold-bright);border-radius:2px}
+  h1{font-size:clamp(2.35rem,6.2vw,4rem);font-weight:800}
+  h1 .accent{color:var(--celeste)}
+  h1 .accent-gold{color:var(--gold)}
+  .hero-lead{margin-top:20px;font-size:clamp(1.05rem,2.4vw,1.22rem);color:var(--ink-2);max-width:36em}
+  .hero-lead strong{color:var(--ink)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 22px;
+    border-radius:14px;font-weight:700;font-size:1rem;text-decoration:none;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{background:var(--celeste);color:var(--btn-ink);border:2px solid var(--celeste)}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--celeste)}
+  .hero-note{margin-top:18px;color:var(--muted);font-size:.95rem}
+
+  .hero-art{display:flex;justify-content:center}
+  .diamonds{width:min(380px,86vw);height:auto;filter:drop-shadow(0 22px 34px rgba(11,60,86,.20))}
+  @media (prefers-color-scheme: dark){.diamonds{filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0;scroll-margin-top:64px}
+  @media (max-width:640px){section{padding:46px 0}}
+  .sec-head{max-width:46em;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(1.8rem,4.4vw,2.6rem);font-weight:800}
+  .sec-head p{margin-top:14px;color:var(--ink-2);font-size:1.06rem}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:860px){.pillars{grid-template-columns:1fr}}
+  .pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow)}
+  .pillar .icon{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;
+    background:var(--celeste-pale);color:var(--celeste);
+  }
+  .pillar:nth-child(2) .icon{background:var(--gold-pale);color:var(--gold)}
+  .pillar h3{font-size:1.22rem;margin-bottom:9px}
+  .pillar p{color:var(--ink-2)}
+
+  /* ---------- Productos ---------- */
+  .products{background:var(--bg-2);border-block:1px solid var(--line)}
+  .product{
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    padding:38px;box-shadow:var(--shadow);margin-bottom:26px;
+  }
+  @media (max-width:640px){.product{padding:26px 22px}}
+  .product:last-child{margin-bottom:0}
+  .product-top{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .product-mark{
+    width:58px;height:58px;flex:none;border-radius:17px;display:grid;place-items:center;
+    background:var(--celeste-pale);color:var(--celeste);
+  }
+  .product.gold .product-mark{background:var(--gold-pale);color:var(--gold)}
+  .product-title{flex:1 1 260px;min-width:0}
+  .product-title h3{font-size:clamp(1.55rem,3.6vw,2.1rem);font-weight:800}
+  .product-tag{color:var(--muted);font-weight:600;margin-top:3px}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:700;
+    padding:7px 13px;border-radius:999px;background:var(--celeste-pale);color:var(--ink);
+    border:1px solid var(--line);white-space:nowrap;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--celeste)}
+  .badge.gold{background:var(--gold-pale)}
+  .badge.gold .dot{background:var(--gold-bright)}
+  .product-intro{color:var(--ink-2);font-size:1.06rem;max-width:52em;margin-top:10px}
+  .product-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:34px;margin-top:26px}
+  @media (max-width:860px){.product-grid{grid-template-columns:1fr;gap:24px}}
+  .product h4{
+    font-family:"Public Sans",sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 14px;
+  }
+  .fn-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .fn-list li{display:flex;gap:11px;align-items:flex-start;color:var(--ink-2)}
+  .fn-list li strong{color:var(--ink)}
+  .fn-list svg{flex:none;margin-top:4px;color:var(--celeste)}
+  .product.gold .fn-list svg{color:var(--gold)}
+  .contrib{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:22px;
+    align-self:start;
+  }
+  .contrib p{color:var(--ink-2)}
+  .contrib p + p{margin-top:11px}
+  .contrib strong{color:var(--ink)}
+  .product-link{margin-top:24px}
+  .product-link a{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 2px}
+  .product-link a:hover{text-decoration:underline}
+
+  /* ---------- En desarrollo ---------- */
+  .dev-band{
+    border-radius:26px;padding:40px;color:var(--ink);
+    background:
+      radial-gradient(560px 300px at 88% -10%, color-mix(in srgb, var(--gold-bright) 26%, transparent), transparent 65%),
+      radial-gradient(640px 340px at -8% 110%, color-mix(in srgb, var(--celeste-soft) 34%, transparent), transparent 65%),
+      var(--surface);
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+  }
+  @media (max-width:760px){.dev-band{grid-template-columns:1fr;padding:28px 24px}}
+  .dev-band h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800}
+  .dev-band p{margin-top:13px;color:var(--ink-2);max-width:44em;font-size:1.05rem}
+  .dev-gems{display:flex;gap:14px;justify-content:center}
+
+  /* ---------- Compromiso ---------- */
+  .commit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:760px){.commit-grid{grid-template-columns:1fr}}
+  .commit{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .commit .icon{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--celeste-pale);color:var(--celeste)}
+  .commit:nth-child(even) .icon{background:var(--gold-pale);color:var(--gold)}
+  .commit h3{font-size:1.14rem;margin-bottom:6px}
+  .commit p{color:var(--ink-2)}
+
+  /* ---------- Contacto / footer ---------- */
+  .contact{background:var(--bg-2);border-top:1px solid var(--line)}
+  .contact-in{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+  @media (max-width:820px){.contact-in{grid-template-columns:1fr}}
+  .contact h2{font-size:clamp(1.8rem,4.4vw,2.6rem);font-weight:800}
+  .contact p{margin-top:14px;color:var(--ink-2);font-size:1.06rem;max-width:40em}
+  .mail-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .mail-card .label{font-size:.86rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .mail-card a.mail{
+    display:block;margin-top:9px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+    font-size:clamp(1.08rem,3.4vw,1.35rem);color:var(--ink);text-decoration:none;word-break:break-all;
+    padding:6px 0;min-height:40px;
+  }
+  .mail-card a.mail:hover{color:var(--celeste);text-decoration:underline}
+  .mail-card p{font-size:.96rem;margin-top:6px}
+  footer{border-top:1px solid var(--line);padding:30px 0 38px;background:var(--bg)}
+  .foot-in{display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+  .foot-in .brand{font-size:1rem;color:var(--ink-2)}
+  .foot-right{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .foot-right a{color:var(--ink-2);text-decoration:none;font-weight:600;padding:9px 10px;min-height:40px;display:inline-flex;align-items:center;border-radius:9px}
+  .foot-right a:hover{background:var(--surface-2);color:var(--ink)}
+  @media (max-width:640px){.foot-right{margin-left:0}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio" aria-label="Nibishi Labs, ir al inicio">
+      <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true" focusable="false">
+        <path d="M9 2 L15 9 L9 22 L3 9 Z" fill="var(--celeste-soft)" stroke="var(--celeste)" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M21 2 L27 9 L21 22 L15 9 Z" fill="var(--gold-bright)" fill-opacity=".55" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+      Nibishi Labs
+    </a>
+    <nav class="nav-links" aria-label="Secciones de la página">
+      <a href="#que-hacemos" class="hide-sm">Qué hacemos</a>
+      <a href="#productos">Productos</a>
+      <a href="#en-desarrollo" class="hide-sm">En desarrollo</a>
+      <a href="#compromiso">Compromiso</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- Portada -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">Nibishi Labs SpA · Chile</p>
+        <h1>Tecnología que mejora la vida, <span class="accent">al alcance de la mayoría</span></h1>
+        <p class="hero-lead">
+          Somos una empresa de <strong>desarrollo de software</strong> enfocada en construir herramientas
+          para <strong>mejorar la calidad de vida</strong> de las personas y herramientas de
+          <strong>entretenimiento</strong> para compartir y conocer gente. Todo pensado para que llegue
+          a la mayoría, no solo a unos pocos.
+        </p>
+        <p class="hero-lead">
+          Nos enfocamos en la <strong>implementación de inteligencia artificial</strong> y estamos
+          comprometidos a contribuir a su desarrollo y a su expansión, para que llegue a
+          <strong>cada persona que la necesite</strong>.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#productos">
+            Conocer nuestros productos
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contacto">Escríbenos</a>
+        </div>
+        <p class="hero-note">Herramientas que mejoren la vida de las personas y les den esperanza: ese es nuestro propósito.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="diamonds" viewBox="0 0 380 320" role="presentation" focusable="false">
+          <defs>
+            <linearGradient id="gemCeleste" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#bdeafb"/><stop offset=".55" stop-color="#4fc3ea"/><stop offset="1" stop-color="#0e8fbf"/>
+            </linearGradient>
+            <linearGradient id="gemGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fbe7ae"/><stop offset=".55" stop-color="#eec25a"/><stop offset="1" stop-color="#c08a12"/>
+            </linearGradient>
+          </defs>
+          <circle cx="118" cy="128" r="104" fill="var(--celeste-pale)"/>
+          <circle cx="272" cy="176" r="92" fill="var(--gold-pale)"/>
+          <!-- Diamante celeste -->
+          <g stroke-linejoin="round">
+            <path d="M118 38 L178 108 L118 268 L58 108 Z" fill="url(#gemCeleste)"/>
+            <path d="M58 108 H178" stroke="#ffffff" stroke-opacity=".65" stroke-width="2.5"/>
+            <path d="M118 38 L92 108 L118 268 L144 108 Z" fill="#ffffff" fill-opacity=".20"/>
+            <path d="M92 108 L118 38 L144 108" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="2.5"/>
+          </g>
+          <!-- Diamante dorado -->
+          <g stroke-linejoin="round">
+            <path d="M272 92 L322 152 L272 286 L222 152 Z" fill="url(#gemGold)"/>
+            <path d="M222 152 H322" stroke="#ffffff" stroke-opacity=".7" stroke-width="2.5"/>
+            <path d="M272 92 L250 152 L272 286 L294 152 Z" fill="#ffffff" fill-opacity=".22"/>
+            <path d="M250 152 L272 92 L294 152" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2.5"/>
+          </g>
+          <path d="M196 52 l3.5 9 9 3.5 -9 3.5 -3.5 9 -3.5 -9 -9 -3.5 9 -3.5 Z" fill="var(--gold-bright)"/>
+          <path d="M330 66 l2.6 6.8 6.8 2.6 -6.8 2.6 -2.6 6.8 -2.6 -6.8 -6.8 -2.6 6.8 -2.6 Z" fill="var(--celeste)"/>
+          <path d="M44 236 l2.6 6.8 6.8 2.6 -6.8 2.6 -2.6 6.8 -2.6 -6.8 -6.8 -2.6 6.8 -2.6 Z" fill="var(--celeste-soft)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Qué hacemos -->
+  <section id="que-hacemos" aria-labelledby="que-hacemos-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="que-hacemos-titulo">Qué hacemos</h2>
+        <p>Desarrollamos software con un criterio simple: que sirva de verdad, que sea fácil de usar y que su precio no deje a nadie fuera.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 20.5S3.5 15.6 3.5 9.3C3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2 .8-1.2 2.2-2 3.8-2 2.5 0 4.7 1.9 4.7 4.8 0 6.3-8.5 11.2-8.5 11.2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Calidad de vida</h3>
+          <p>Herramientas pensadas para el día a día: trabajar mejor, atender mejor, organizarse mejor. Software que resuelve problemas reales de personas reales.</p>
+        </article>
+        <article class="pillar">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 12h.01M16 12h.01M21 11.5c0 3.6-4 6.5-9 6.5-1 0-2-.1-2.9-.4L4 19l1.2-2.9C3.8 14.8 3 13.2 3 11.5 3 7.9 7 5 12 5s9 2.9 9 6.5Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Entretenimiento y comunidad</h3>
+          <p>Espacios para conversar, jugar y conocer gente. El entretenimiento también es calidad de vida, y merece herramientas hechas con cariño.</p>
+        </article>
+        <article class="pillar">
+          <div class="icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.9"/></svg>
+          </div>
+          <h3>Inteligencia artificial</h3>
+          <p>Implementamos IA donde aporta de verdad y contribuimos a su desarrollo y expansión, para que esta tecnología llegue a cada persona que la necesite, no solo a las grandes empresas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Productos -->
+  <section class="products" id="productos" aria-labelledby="productos-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="productos-titulo">Nuestros productos</h2>
+        <p>Esto es lo que hemos construido hasta hoy: una comunidad para conocer gente, una anfitriona de inteligencia artificial que la cuida, y el motor de IA que ponemos al servicio de negocios y emprendedores.</p>
+      </div>
+
+      <!-- ONEchat -->
+      <article class="product" aria-labelledby="onechat-titulo">
+        <div class="product-top">
+          <div class="product-mark" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 10.5h7M8.5 13.5h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </div>
+          <div class="product-title">
+            <h3 id="onechat-titulo">ONEchat</h3>
+            <p class="product-tag">Chat social por salas · getonechat.com</p>
+          </div>
+          <span class="badge"><span class="dot" aria-hidden="true"></span>En línea</span>
+        </div>
+        <p class="product-intro">
+          Una aplicación social de chat por salas, como las de antes: entras a una sala, saludas y conversas
+          con personas de verdad. Sin muros infinitos ni algoritmos decidiendo a quién ves.
+        </p>
+        <div class="product-grid">
+          <div>
+            <h4>Sus funciones</h4>
+            <ul class="fn-list">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Salas públicas y privadas</strong> para conversar por temas, intereses y países.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Mensajes directos y susurros</strong> para hablar en privado con quien quieras.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Perfiles con galería</strong> para presentarte y conocer a los demás.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Logros</strong> que celebran tu participación en la comunidad.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Cine juntos</strong>: ver películas en compañía, comentando en vivo.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Acceso como invitado o registrado</strong>: entra a mirar sin compromiso, o crea tu cuenta para quedarte.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Moderación humana y anti-spam</strong> para cuidar el ambiente de las salas.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Limpieza automática de mensajes</strong>: lo que conversas no queda guardado para siempre. Tu privacidad primero.</span></li>
+            </ul>
+          </div>
+          <aside class="contrib" aria-label="Cómo contribuye ONEchat">
+            <h4>Cómo contribuye</h4>
+            <p><strong>Conocer gente sin algoritmos que decidan por ti.</strong> Tú eliges la sala, tú eliges con quién conversar.</p>
+            <p>Comunidad real por salas temáticas y por país: un lugar para llegar, saludar y sentirte parte, estés donde estés.</p>
+          </aside>
+        </div>
+        <p class="product-link">
+          <a href="https://getonechat.com" target="_blank" rel="noopener">
+            Visitar getonechat.com
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </p>
+      </article>
+
+      <!-- Nova -->
+      <article class="product gold" aria-labelledby="nova-titulo">
+        <div class="product-top">
+          <div class="product-mark" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="currentColor"/></svg>
+          </div>
+          <div class="product-title">
+            <h3 id="nova-titulo">Nova</h3>
+            <p class="product-tag">Anfitriona de inteligencia artificial de ONEchat</p>
+          </div>
+          <span class="badge gold"><span class="dot" aria-hidden="true"></span>En la sala de Ayuda</span>
+        </div>
+        <p class="product-intro">
+          Nova es la anfitriona de ONEchat: una inteligencia artificial con personalidad cálida que recibe
+          a las personas, responde sus dudas y las orienta para que nadie se sienta perdido al llegar.
+        </p>
+        <div class="product-grid">
+          <div>
+            <h4>Sus funciones</h4>
+            <ul class="fn-list">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Atiende en la sala de Ayuda</strong>, siempre disponible para quien la necesite.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Responde dudas</strong> sobre cómo funciona la comunidad, en lenguaje simple.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Orienta a usuarios nuevos</strong> para que den sus primeros pasos con confianza.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Personalidad cálida</strong>: trata a cada persona como una visita bienvenida, no como un número.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Reglas claras</strong>: comparte solo información pública y las sanciones son siempre humanas. Nova ayuda; las personas deciden.</span></li>
+            </ul>
+          </div>
+          <aside class="contrib" aria-label="Cómo contribuye Nova">
+            <h4>Cómo contribuye</h4>
+            <p><strong>Que nadie llegue a una comunidad vacía o sin respuesta.</strong> Siempre hay alguien —Nova— para recibirte y ayudarte.</p>
+            <p>Es nuestra forma de demostrar que la inteligencia artificial puede ser cercana, útil y respetuosa de las personas.</p>
+          </aside>
+        </div>
+      </article>
+
+      <!-- Nova-Akemi01 -->
+      <article class="product" aria-labelledby="akemi-titulo">
+        <div class="product-top">
+          <div class="product-mark" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="7" y="7" width="10" height="10" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M10 7V4.5M14 7V4.5M10 19.5V17M14 19.5V17M7 10H4.5M7 14H4.5M19.5 10H17M19.5 14H17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>
+          </div>
+          <div class="product-title">
+            <h3 id="akemi-titulo">Motor Nova-Akemi01</h3>
+            <p class="product-tag">Motor de agente de IA para negocios y emprendedores</p>
+          </div>
+          <span class="badge"><span class="dot" aria-hidden="true"></span>Atención 24/7</span>
+        </div>
+        <p class="product-intro">
+          Nova-Akemi01 es el motor de inteligencia artificial que creamos en Nibishi Labs. Nova es su primera
+          cara visible; el mismo motor puede atender clientes de un negocio o emprendimiento, con los datos
+          reales de ese negocio y las reglas que define su dueño.
+        </p>
+        <div class="product-grid">
+          <div>
+            <h4>Sus funciones</h4>
+            <ul class="fn-list">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Atiende las 24 horas, todos los días</strong>, con los datos reales del negocio: precios, stock y envíos.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Cotiza</strong> con los parámetros que define el dueño y deja cada cotización con su folio.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Agenda citas con cupos reales</strong>, sin prometer horarios que no existen.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Crea folios de seguimiento</strong> para que nada se pierda en el camino.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Clasifica clientes potenciales</strong> y deja las ventas por cerrar ordenadas para el dueño.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Deriva a una persona</strong> lo que no sabe o lo que es importante. Nunca inventa una respuesta.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Cuota diaria gratuita por tienda</strong>, con un modo local de respaldo que nunca deja de responder.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Configuración guiada por voz</strong>: el dueño lo deja funcionando hablando, sin ser experto en tecnología.</span></li>
+            </ul>
+          </div>
+          <aside class="contrib" aria-label="Cómo contribuye el motor Nova-Akemi01">
+            <h4>Cómo contribuye</h4>
+            <p><strong>Que un emprendedor atienda como una gran empresa, sin pagar como una.</strong></p>
+            <p>La misma clase de tecnología que usan las grandes compañías, hecha para la pyme chilena y latinoamericana: en su idioma, con sus reglas y a su alcance.</p>
+          </aside>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- En desarrollo -->
+  <section id="en-desarrollo" aria-labelledby="desarrollo-titulo">
+    <div class="wrap">
+      <div class="dev-band">
+        <div>
+          <p class="eyebrow">Nuestro proyecto más reciente</p>
+          <h2 id="desarrollo-titulo">En desarrollo</h2>
+          <p>
+            Estamos construyendo una <strong>plataforma para emprendedores y pymes</strong>, con el motor
+            Nova-Akemi01 integrado desde el corazón.
+          </p>
+          <p>
+            Todavía no tiene fecha de lanzamiento: preferimos construirla bien, probarla con calma y
+            presentarla cuando esté lista de verdad. Cuando llegue el momento, lo contaremos aquí.
+          </p>
+        </div>
+        <div class="dev-gems" aria-hidden="true">
+          <svg width="74" height="104" viewBox="0 0 74 104"><path d="M37 4 L68 40 L37 100 L6 40 Z" fill="var(--celeste-soft)" fill-opacity=".45" stroke="var(--celeste)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M6 40 H68" stroke="var(--celeste)" stroke-width="1.6" stroke-dasharray="4 4"/></svg>
+          <svg width="58" height="82" viewBox="0 0 74 104" style="margin-top:22px"><path d="M37 4 L68 40 L37 100 L6 40 Z" fill="var(--gold-bright)" fill-opacity=".35" stroke="var(--gold)" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M6 40 H68" stroke="var(--gold)" stroke-width="1.8" stroke-dasharray="4 4"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compromiso -->
+  <section id="compromiso" aria-labelledby="compromiso-titulo" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="compromiso-titulo">Nuestro compromiso</h2>
+        <p>Así construimos todo lo que hacemos, desde la primera línea de código.</p>
+      </div>
+      <div class="commit-grid">
+        <article class="commit">
+          <div class="icon" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="2" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 9.5c2.5.7 5 1 7.5 1s5-.3 7.5-1M12 10.5v4l-2.8 6M12 14.5l2.8 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Accesibilidad e inclusión</h3>
+            <p>Diseñamos pensando en todas las personas, incluidas quienes viven con alguna discapacidad. Abrir las puertas tanto como la tecnología nos lo permita es parte del trabajo, no un extra.</p>
+          </div>
+        </article>
+        <article class="commit">
+          <div class="icon" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.6 7 9.3 4-1.7 7-4.8 7-9.3V5.8L12 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m9 11.8 2.2 2.2L15.4 9.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Precios honestos, sin letra chica</h3>
+            <p>Lo que cuesta, se dice claro. Sin sorpresas, sin costos escondidos y sin hacerle difícil la vida a nadie para pagar o para continuar.</p>
+          </div>
+        </article>
+        <article class="commit">
+          <div class="icon" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.5" r="3.2" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 5.6a3.2 3.2 0 0 1 0 5.8M17.8 15.3c1.6.7 2.5 2 2.9 4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h3>Al alcance de la mayoría</h3>
+            <p>La tecnología que usan las grandes empresas no debería ser un privilegio. Nuestro trabajo es acercarla a cada persona y a cada emprendimiento que la necesite.</p>
+          </div>
+        </article>
+        <article class="commit">
+          <div class="icon" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M12 20.5S3.5 15.6 3.5 9.3C3.5 6.4 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2 .8-1.2 2.2-2 3.8-2 2.5 0 4.7 1.9 4.7 4.8 0 6.3-8.5 11.2-8.5 11.2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3>Esperanza como propósito</h3>
+            <p>Creamos herramientas que mejoren la vida de las personas y les den esperanza. Si algún día nos va bien, ese seguirá siendo el motivo original.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="wrap contact-in">
+      <div>
+        <h2 id="contacto-titulo">Conversemos</h2>
+        <p>
+          ¿Tienes un negocio y quieres que la inteligencia artificial te ayude a atender mejor?
+          ¿Una idea de herramienta que mejore la vida de alguien? Escríbenos: leemos cada correo.
+        </p>
+      </div>
+      <div class="mail-card">
+        <p class="label">Correo de contacto</p>
+        <a class="mail" href="mailto:contacto@nibishilabs.com">contacto@nibishilabs.com</a>
+        <p>Nibishi Labs SpA · nibishilabs.com</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#inicio" aria-label="Nibishi Labs, volver al inicio">
+      <svg width="26" height="21" viewBox="0 0 30 24" aria-hidden="true" focusable="false">
+        <path d="M9 2 L15 9 L9 22 L3 9 Z" fill="var(--celeste-soft)" stroke="var(--celeste)" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M21 2 L27 9 L21 22 L15 9 Z" fill="var(--gold-bright)" fill-opacity=".55" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+      Nibishi Labs
+    </a>
+    <span>Desarrollo de software e inteligencia artificial al alcance de la mayoría.</span>
+    <nav class="foot-right" aria-label="Enlaces del pie de página">
+      <a href="#productos">Productos</a>
+      <a href="https://getonechat.com" target="_blank" rel="noopener">ONEchat</a>
+      <a href="mailto:contacto@nibishilabs.com">Contacto</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
