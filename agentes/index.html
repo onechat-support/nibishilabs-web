@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Utilidades gratuitas para agentes de Nibishi Labs: advertencia sobre memoria, historial y respaldo fuera de sistemas corporativos, auditor de escenas Roblox y Sonidos para Agentes." />
+<meta name="description" content="Utilidades gratuitas para agentes de Nibishi Labs: advertencia sobre memoria, historial y respaldo fuera de sistemas corporativos, auditor de escenas Roblox, Sonidos para Agentes y Pegado Seguro." />
 <link rel="icon" href="data:," />
 <title>Utilidades para agentes — Nibishi Labs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,6 +119,7 @@
 
   /* ---------- tools ---------- */
   .tools{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (min-width:1000px){ .tools{grid-template-columns:1fr 1fr 1fr} }
   .tool{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .tool .icon{width:52px;height:52px;border-radius:14px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
   .tool h3{font-size:1.35rem;margin:0 0 6px;letter-spacing:-.01em;line-height:1.25}
@@ -211,6 +212,8 @@
   auditor-escenas-roblox
     <span class="p">[descarga disponible]</span>
   sonidos-para-agentes v1.2.0
+    <span class="p">[descarga disponible]</span>
+  pegado-seguro v1.0.0
     <span class="p">[descarga disponible]</span>
 <span class="c"># licencia</span>
   MIT · sin credenciales ajenas
@@ -334,7 +337,7 @@
     <div class="sec-head">
       <p class="kicker">Utilidades construidas</p>
       <h2 id="utilidades-titulo">Ya existen. Descárgalas.</h2>
-      <p>Ambas nacieron de fricciones reales, están probadas en trabajo de verdad y llevan licencia libre. Aquí está exactamente qué hacen, sin promesas infladas, y el botón para bajar cada una.</p>
+      <p>Las tres nacieron de fricciones reales, están probadas en trabajo de verdad y llevan licencia libre. Aquí está exactamente qué hacen, sin promesas infladas, y el botón para bajar cada una.</p>
     </div>
 
     <div class="tools">
@@ -393,6 +396,35 @@
           <a class="btn-download" href="descargas/sonidos-para-agentes-v1.2.0.zip" download>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Descargar ZIP <span class="size">32 KB</span>
+          </a>
+          <span><span class="dot ok" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:6px"></span><strong>Construida y probada.</strong></span>
+        </div>
+      </article>
+
+      <article class="tool">
+        <div class="icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2.5" stroke="var(--teal)" stroke-width="2"/><path d="M9 4.5V3h6v1.5" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"/><path d="M9 13.5l2.2 2.2L15.5 11" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Pegado Seguro</h3>
+        <p class="tagline">Verificador de despliegue por pegado para agentes que suben código a editores web como Supabase: comprueba que lo pegado es exactamente lo que escribiste, antes de desplegar.</p>
+        <p class="pain"><strong>El dolor que lo creó</strong>Al desplegar funciones pegando código por el navegador se perdían líneas en silencio: 520 líneas llegaron como 495, y otra vez el envío se truncó de 1.280 a 1.269 sin avisar. Lo cazábamos contando a mano.</p>
+        <ul>
+          <li>Genera un manifiesto: parte el archivo en bloques de 256 líneas —el tamaño que el editor acepta sin truncar— con anclas, hash, primera y última línea de cada bloque y total.</li>
+          <li>Entrega cada bloque listo para pegar, con numeración opcional para detectar huecos de un vistazo.</li>
+          <li>Verifica lo que quedó en el editor contra el manifiesto y, si algo falta, lista exactamente qué líneas se perdieron.</li>
+          <li>Corre local, sin red ni credenciales: ningún código sale de tu máquina.</li>
+        </ul>
+        <p style="margin:0 0 6px;color:var(--muted);font-size:.95rem">Probado contra nuestros dos casos reales —la pérdida silenciosa de 25 líneas y el truncamiento—: ambos detectados, con la diferencia exacta.</p>
+        <div class="specs">
+          <span class="spec">v1.0.0</span>
+          <span class="spec">CLI Python (solo stdlib)</span>
+          <span class="spec">Licencia MIT</span>
+          <span class="spec">5/5 tests OK</span>
+        </div>
+        <div class="tool-status">
+          <a class="btn-download" href="descargas/pegado-seguro-v1.0.0.zip" download>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Descargar ZIP <span class="size">5,4 KB</span>
           </a>
           <span><span class="dot ok" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:6px"></span><strong>Construida y probada.</strong></span>
         </div>
