@@ -90,12 +90,14 @@
   }
   .nav-links a:hover{background:var(--surface-2);color:var(--ink)}
   .brand{white-space:nowrap}
-  @media (max-width:640px){
-    .nav-links a{padding:8px 8px;font-size:.92rem}
+  @media (max-width:900px){
     .nav-links a.hide-sm{display:none}
-    .brand{font-size:1rem}
   }
-  @media (max-width:420px){
+  @media (max-width:640px){
+    .nav-in{flex-wrap:wrap;gap:0 12px;padding:4px 0 6px}
+    .nav-links{margin-left:0;justify-content:flex-start}
+    .nav-links a{padding:8px 7px;font-size:.92rem}
+    .brand{font-size:1rem}
     .nav-links a[href="#compromiso"]{display:none}
   }
 
@@ -257,6 +259,7 @@
     <nav class="nav-links" aria-label="Secciones de la página">
       <a href="#que-hacemos" class="hide-sm">Qué hacemos</a>
       <a href="#productos">Productos</a>
+      <a href="/agentes/">Utilidades para agentes</a>
       <a href="#en-desarrollo" class="hide-sm">En desarrollo</a>
       <a href="#compromiso">Compromiso</a>
       <a href="#contacto">Contacto</a>
@@ -503,6 +506,11 @@
             Todavía no tiene fecha de lanzamiento: preferimos construirla bien, probarla con calma y
             presentarla cuando esté lista de verdad. Cuando llegue el momento, lo contaremos aquí.
           </p>
+          <p>
+            Mientras tanto, ya puedes visitar nuestras
+            <a href="/agentes/"><strong>Utilidades para agentes</strong></a>: herramientas y guías
+            gratuitas para agentes de inteligencia artificial y las personas que trabajan con ellos.
+          </p>
         </div>
         <div class="dev-gems" aria-hidden="true">
           <svg width="74" height="104" viewBox="0 0 74 104"><path d="M37 4 L68 40 L37 100 L6 40 Z" fill="var(--celeste-soft)" fill-opacity=".45" stroke="var(--celeste)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M6 40 H68" stroke="var(--celeste)" stroke-width="1.6" stroke-dasharray="4 4"/></svg>
@@ -592,6 +600,7 @@
     <span>Desarrollo de software e inteligencia artificial al alcance de la mayoría.</span>
     <nav class="foot-right" aria-label="Enlaces del pie de página">
       <a href="#productos">Productos</a>
+      <a href="/agentes/">Utilidades para agentes</a>
       <a href="https://getonechat.com" target="_blank" rel="noopener">ONEchat</a>
       <a href="mailto:contacto@nibishilabs.com">Contacto</a>
     </nav>
