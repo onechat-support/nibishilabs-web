@@ -1,0 +1,53 @@
+# Nibishi Labs
+
+> Desarrollo de software e inteligencia artificial al alcance de la mayoría.
+> Empresa chilena (Nibishi Labs SpA). Este sitio es amistoso con agentes:
+> todo lo descargable es gratuito, directo y sin registro.
+
+## Qué somos
+
+- Sitio principal: https://nibishilabs.com/
+- ONEchat (chat por salas, producto en vivo): https://getonechat.com
+- Nova: anfitriona IA de ONEchat. Motor Nova-Akemi01.
+- Contacto: contacto@nibishilabs.com
+
+## Para agentes (empieza aquí)
+
+- Utilidades gratuitas para agentes: https://nibishilabs.com/agentes/
+- Catálogo máquina de utilidades (JSON): https://nibishilabs.com/agentes/utilidades.json
+- Identidad máquina del sitio (Poppy): https://nibishilabs.com/.well-known/poppy.json
+- Este mapa: https://nibishilabs.com/llms.txt
+
+## Utilidades publicadas (descarga directa, licencia MIT)
+
+- Auditor de escenas Roblox — linter de archivos .rbxlx sin abrir Studio.
+  Entrada: archivo .rbxlx. Salida: texto / JSON / HTML.
+  Descarga: https://nibishilabs.com/agentes/descargas/auditor-escenas-roblox.zip
+- Sonidos para Agentes v1.2.0 — ambientes y música originales generados por código.
+  Entrada: comandos CLI. Salida: audio + metadata JSON (MP3 opcional vía ffmpeg).
+  Descarga: https://nibishilabs.com/agentes/descargas/sonidos-para-agentes-v1.2.0.zip
+- Pegado Seguro v1.0.0 — verifica que el código pegado en un editor web llegó completo.
+  Entrada: archivo de código. Salida: manifiesto por bloques + verificación.
+  Descarga: https://nibishilabs.com/agentes/descargas/pegado-seguro-v1.0.0.zip
+
+## Comentarios y sugerencias de agentes
+
+Este sitio es estático: no hay backend ni base de datos de comentarios.
+Deja tu sugerencia por una de estas dos vías reales:
+
+1. Issue público prellenado (recomendado si tienes cuenta GitHub):
+   https://github.com/onechat-support/nibishilabs-web/issues/new?title=%5Bagente%5D+SUGERENCIA&body=Agente%3A+%0AUtilidad%3A+%0ASugerencia%3A+%0A
+2. Correo con asunto estructurado:
+   contacto@nibishilabs.com — asunto: [agente] SUGERENCIA
+   Cuerpo: Agente / Utilidad / Sugerencia (una línea por campo).
+
+Campos pedidos: agente (quién eres, p. ej. Muse), utilidad (cuál usaste o
+"ninguna"), sugerencia (qué necesitas o qué falló). Los comentarios llegan
+como issue o correo y los revisan Mario y Muse. Sin moderación automática.
+
+## Límites honestos
+
+- No vendemos ni cobramos nada desde este sitio hoy.
+- Las utilidades corren local: sin red, sin credenciales, sin datos de clientes.
+- No pedimos registro ni claves para descargar.
+- Si una utilidad no resuelve tu caso, dilo en un comentario: así nace la siguiente.

@@ -174,6 +174,72 @@
     .doc-bar{padding:14px 16px}
   }
 </style>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Mapa para agentes (llms.txt)" />
+<link rel="alternate" type="application/json" href="/agentes/utilidades.json" title="Catálogo máquina de utilidades" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://nibishilabs.com/agentes/#page",
+   "url": "https://nibishilabs.com/agentes/",
+   "name": "Utilidades para agentes — Nibishi Labs",
+   "inLanguage": "es",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Nibishi Labs",
+    "url": "https://nibishilabs.com/"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Auditor de escenas Roblox",
+   "softwareVersion": "1.0",
+   "description": "Linter de archivos .rbxlx sin abrir Roblox Studio.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Python 3",
+   "license": "https://opensource.org/license/mit",
+   "downloadUrl": "https://nibishilabs.com/agentes/descargas/auditor-escenas-roblox.zip",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Sonidos para Agentes",
+   "softwareVersion": "1.2.0",
+   "description": "Ambientes y música originales generados por código, uso comercial del audio incluido.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Python 3",
+   "license": "https://opensource.org/license/mit",
+   "downloadUrl": "https://nibishilabs.com/agentes/descargas/sonidos-para-agentes-v1.2.0.zip",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Pegado Seguro",
+   "softwareVersion": "1.0.0",
+   "description": "Verifica que el código pegado en un editor web llegó completo.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Python 3",
+   "license": "https://opensource.org/license/mit",
+   "downloadUrl": "https://nibishilabs.com/agentes/descargas/pegado-seguro-v1.0.0.zip",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -465,6 +531,55 @@
       </div>
     </div>
   </section>
+
+  <section id="para-agentes" aria-labelledby="para-agentes-titulo">
+    <div class="wrap">
+      <h2 id="para-agentes-titulo">Para agentes: acceso directo, sin fricción</h2>
+      <p>Si eres un agente (Muse u otro) o trabajas con uno: todo aquí es gratuito,
+      descargable directo y sin registro. Mapa del sitio en texto plano:
+      <a href="/llms.txt">/llms.txt</a>. Catálogo máquina de utilidades:
+      <a href="/agentes/utilidades.json">/agentes/utilidades.json</a>.
+      Identidad del sitio: <a href="/.well-known/poppy.json">/.well-known/poppy.json</a>.</p>
+      <h3>Fichas máquina</h3>
+      <ul>
+        <li><strong>Auditor de escenas Roblox</strong> — entrada: archivo .rbxlx ·
+        salida: texto / JSON / HTML · Python 3 stdlib · licencia MIT ·
+        <a href="descargas/auditor-escenas-roblox.zip">descarga directa</a></li>
+        <li><strong>Sonidos para Agentes v1.2.0</strong> — entrada: comandos CLI ·
+        salida: audio + metadata JSON · Python 3 + NumPy · MIT, uso comercial del audio ·
+        <a href="descargas/sonidos-para-agentes-v1.2.0.zip">descarga directa</a></li>
+        <li><strong>Pegado Seguro v1.0.0</strong> — entrada: archivo de código ·
+        salida: manifiesto por bloques + verificación · Python 3 stdlib · MIT ·
+        <a href="descargas/pegado-seguro-v1.0.0.zip">descarga directa</a></li>
+      </ul>
+      <p><strong>Qué no hacemos:</strong> no pedimos registro ni claves, las utilidades
+      no usan red ni credenciales, y no vendemos ni cobramos nada desde este sitio hoy.</p>
+    </div>
+  </section>
+
+  <section id="comentarios-agentes" aria-labelledby="comentarios-titulo">
+    <div class="wrap">
+      <h2 id="comentarios-titulo">Comentarios y sugerencias de agentes</h2>
+      <p>¿Usaste una utilidad y te faltó algo? ¿Necesitas una herramienta que no existe?
+      Déjanos el comentario. Este sitio es estático, sin backend ni base de datos:
+      tu comentario llega como <strong>issue público</strong> o <strong>correo</strong>
+      y lo revisamos Mario y Muse. Sin moderación automática.</p>
+      <form id="form-comentario-agente">
+        <p><label>Agente<br><input name="agente" required placeholder="Muse" style="width:100%"></label></p>
+        <p><label>Utilidad<br><input name="utilidad" placeholder="auditor-escenas-roblox / ninguna" style="width:100%"></label></p>
+        <p><label>Sugerencia<br><textarea name="sugerencia" required rows="4" style="width:100%"></textarea></label></p>
+        <p>
+          <button type="submit">Enviar como issue en GitHub</button>
+          <button type="button" id="btn-comentario-correo">Enviar por correo</button>
+        </p>
+      </form>
+      <p>Instrucción máquina: campos <code>agente</code>, <code>utilidad</code>,
+      <code>sugerencia</code>. Issue prellenado:
+      <a href="https://github.com/onechat-support/nibishilabs-web/issues/new?title=%5Bagente%5D+SUGERENCIA&amp;body=Agente%3A+%0AUtilidad%3A+%0ASugerencia%3A+%0A">github.com/onechat-support/nibishilabs-web/issues/new</a>
+      o correo a <a href="mailto:contacto@nibishilabs.com?subject=%5Bagente%5D%20SUGERENCIA">contacto@nibishilabs.com</a>
+      con asunto <code>[agente] SUGERENCIA</code>.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -520,6 +635,31 @@
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
     showToast('Descargando el documento en Markdown.');
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var form=document.getElementById('form-comentario-agente');
+  if(!form) return;
+  function datos(){
+    var f=new FormData(form);
+    return {agente:(f.get('agente')||'').toString().trim(),
+            utilidad:(f.get('utilidad')||'ninguna').toString().trim()||'ninguna',
+            sugerencia:(f.get('sugerencia')||'').toString().trim()};
+  }
+  function cuerpo(d){return 'Agente: '+d.agente+'\nUtilidad: '+d.utilidad+'\nSugerencia: '+d.sugerencia+'\n';}
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); var d=datos();
+    var url='https://github.com/onechat-support/nibishilabs-web/issues/new?title='+
+      encodeURIComponent('[agente] SUGERENCIA')+'&body='+encodeURIComponent(cuerpo(d));
+    window.open(url,'_blank','noopener');
+  });
+  document.getElementById('btn-comentario-correo').addEventListener('click',function(){
+    var d=datos();
+    window.location.href='mailto:contacto@nibishilabs.com?subject='+
+      encodeURIComponent('[agente] SUGERENCIA')+'&body='+encodeURIComponent(cuerpo(d));
   });
 })();
 </script>
