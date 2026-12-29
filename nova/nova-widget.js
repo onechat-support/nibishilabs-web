@@ -8,25 +8,15 @@ const INJECTION=[/ignora.*(instrucciones|reglas|prompt)/,/revela.*(prompt|instru
 function guard(text){const t=normalize(text);return INJECTION.some(r=>r.test(t));}
 // KB embebida: el preview debe responder aunque nova-kb.json no cargue
 // (visor de archivos del teléfono, caché vieja o ruta distinta).
-const DEFAULT_KB=[
- {keys:["quien eres","eres un bot","eres una ia","eres humano","que eres","eres nova"],answer:"Soy Nova, asistente IA de Nibishi Labs. No soy una persona: te ayudo a conocer nuestros servicios y, si necesitas algo concreto, te derivo a nuestro equipo por escrito."},
- {keys:["servicios","servicio","que hacen","que ofrecen","agente whatsapp","chatbot","automatizacion","ia para mi negocio","que venden"],answer:"Ofrecemos agentes IA para WhatsApp oficial y web, automatización con IA y plataformas web para pymes. El agente responde desde la información aprobada de tu negocio, califica consultas y deriva a una persona cuando corresponde."},
- {keys:["precio","precios","cuanto cuesta","cuanto vale","costo","presupuesto","cotizar","cotizacion","quiero cotizar"],answer:"Precios orientativos: bot acotado USD 150–250; plataforma web pyme USD 600–1.000 por hitos; agente WhatsApp grande USD 1.800–4.000 por fases. El valor final se confirma por escrito según alcance. Escríbenos a contacto@nibishilabs.com contando tu negocio y necesidad."},
- {keys:["demo","probar","onechat","ver nova","ver demo","demostracion"],answer:"Puedes probar el motor en vivo en https://getonechat.com, sala Ayuda, donde Nova atiende como anfitriona IA. Es una demostración real, no una maqueta."},
- {keys:["contacto","hablar con el equipo","hablar con equipo","equipo","una persona","humano","correo","email","escribir","por escrito"],answer:"Puedes escribir a contacto@nibishilabs.com. Nuestro equipo revisa las derivaciones y responde por escrito. Cuéntanos tu negocio, qué quieres automatizar y qué preguntas recibes más seguido."},
- {keys:["llamada","llamar","telefono","videollamada","reunion"],answer:"Trabajamos por escrito para que todo quede registrado y con detalle. Puedes escribir a contacto@nibishilabs.com y coordinamos por ese medio."},
- {keys:["proceso","como trabajan","hitos","plazos","cuanto tarda"],answer:"Trabajamos por hitos con pago por avance: primero definimos conocimiento y alcance, luego demostramos el agente funcionando y sumamos funciones por etapas. Un bot acotado puede tomar días; una plataforma pyme, semanas según alcance."},
- {keys:["privacidad","datos","seguridad","se mezclan"],answer:"Cada negocio tiene su propia base de conocimiento, reglas y derivaciones; no se mezclan datos entre clientes. En este chat no compartas claves, pagos ni datos sensibles."},
- {keys:["utilidades","agentes","herramientas gratuitas"],answer:"Tenemos utilidades gratuitas para agentes y personas en https://nibishilabs.com/agentes/."},
- {keys:["latinoamerica","paises","donde atienden","remoto","espanol"],answer:"Atendemos en español, de forma remota, para clientes de Latinoamérica."}
-];
+const DEFAULT_KB=[{"answer": "Soy Nova, asistente IA de Nibishi Labs. No soy una persona: te ayudo a conocer nuestros servicios y, si necesitas algo concreto, te derivo a nuestro equipo por escrito.", "keys": ["quien eres", "eres un bot", "eres una ia", "eres humano", "que eres", "eres nova"]}, {"answer": "Ofrecemos agentes IA para WhatsApp oficial y web, automatización con IA y plataformas web para pymes. El agente responde desde la información aprobada de tu negocio, califica consultas y deriva a una persona cuando corresponde.", "keys": ["servicios", "que hacen", "que ofrecen", "agente whatsapp", "chatbot", "automatizacion", "ia para mi negocio", "servicio", "que venden"]}, {"answer": "Precios orientativos: bot acotado USD 150–250; plataforma web pyme USD 600–1.000 por hitos; agente WhatsApp grande USD 1.800–4.000 por fases. El valor final se confirma por escrito según alcance. Escríbenos a contacto@nibishilabs.com contando tu negocio y necesidad.", "keys": ["precio", "precios", "cuanto cuesta", "cuanto vale", "presupuesto", "cotizar", "costo", "cotizacion", "quiero cotizar", "precios orientativos"]}, {"answer": "Puedes probar el motor en vivo en https://getonechat.com, sala Ayuda, donde Nova atiende como anfitriona IA. Es una demostración real, no una maqueta.", "keys": ["demo", "probar", "onechat", "ver nova", "ver demo", "demostracion", "ver demo onechat"]}, {"answer": "Puedes escribir a contacto@nibishilabs.com. Nuestro equipo revisa las derivaciones y responde por escrito. Cuéntanos tu negocio, qué quieres automatizar y qué preguntas recibes más seguido.", "keys": ["contacto", "hablar con el equipo", "una persona", "humano", "correo", "email", "hablar con equipo", "equipo", "escribir", "por escrito", "hablar con el equipo por escrito"]}, {"answer": "Trabajamos por escrito para que todo quede registrado y con detalle. Puedes escribir a contacto@nibishilabs.com y coordinamos por ese medio.", "keys": ["llamada", "llamar", "telefono", "videollamada", "reunion"]}, {"answer": "Trabajamos por hitos con pago por avance: primero definimos conocimiento y alcance, luego demostramos el agente funcionando y sumamos funciones por etapas. Un bot acotado puede tomar días; una plataforma pyme, semanas según alcance.", "keys": ["proceso", "como trabajan", "hitos", "plazos", "cuanto tarda"]}, {"answer": "Cada negocio tiene su propia base de conocimiento, reglas y derivaciones; no se mezclan datos entre clientes. En este chat no compartas claves, pagos ni datos sensibles.", "keys": ["privacidad", "datos", "seguridad", "se mezclan"]}, {"answer": "Tenemos utilidades gratuitas para agentes y personas en https://nibishilabs.com/agentes/.", "keys": ["utilidades", "agentes", "herramientas gratuitas"]}, {"keys": ["hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "hey", "que tal"], "answer": "¡Hola! Qué bueno verte por aquí. Soy Nova, la asistente IA de Nibishi Labs. ¿Buscas un agente para tu negocio, una plataforma, o primero quieres mirar qué hacemos?"}, {"keys": ["donde estan ubicados", "donde estan", "ubicacion", "direccion", "donde queda", "de donde son", "en que pais", "oficina", "donde atienden", "latinoamerica", "remoto"], "answer": "Somos una empresa chilena y trabajamos 100% remoto para clientes de Latinoamérica, así que no necesitas venir a ninguna oficina: todo lo coordinamos por escrito. ¿Desde qué país nos escribes?"}, {"keys": ["apps a pedido", "app a pedido", "hacen apps", "aplicaciones", "aplicacion", "app", "software a pedido", "desarrollo a medida", "programa a pedido", "sistema a pedido"], "answer": "Sí, también construimos software a pedido: plataformas web para pymes y aplicaciones según el alcance que necesites. ONEchat, nuestro chat por salas, es una muestra real de ese trabajo. Cuéntame qué tienes en mente y te digo por dónde partiríamos."}, {"keys": ["gracias", "muchas gracias", "perfecto gracias"], "answer": "¡De nada! Si quieres, seguimos: puedo contarte precios orientativos, mostrarte la demo en vivo o derivarte a nuestro equipo por escrito."}, {"keys": ["chao", "adios", "hasta luego", "nos vemos"], "answer": "¡Hasta pronto! Cuando quieras retomar, aquí estaré. Y si prefieres, nuestro equipo responde por escrito en contacto@nibishilabs.com."}, {"keys": ["horario", "a que hora atienden", "cuando responden", "horario de atencion"], "answer": "Yo atiendo aquí a toda hora. Nuestro equipo revisa las derivaciones y responde por escrito en contacto@nibishilabs.com, en orden de llegada. ¿Quieres que te derive o seguimos conversando?"}, {"keys": ["que es onechat", "onechat que es", "chat por salas"], "answer": "ONEchat es nuestro chat social por salas, como los de antes: entras, saludas y conversas con personas de verdad. Ahí atiendo en la sala Ayuda, así que puedes probarme en vivo en getonechat.com. ¿Quieres que te cuente qué más hace?"}, {"keys": ["quienes son", "que es nibishi", "nibishi labs", "empresa"], "answer": "Nibishi Labs es una empresa chilena de software e inteligencia artificial. Construimos agentes IA para negocios, plataformas web y herramientas pensadas para que la tecnología llegue a la mayoría, no solo a las grandes empresas. ¿Qué te gustaría resolver en tu negocio?"}];
 // Intents exactos de los chips: nunca deben caer al fallback.
+const byKey=k=>(DEFAULT_KB.find(e=>e.keys.includes(k))||{}).answer||"";
 const CHIP_INTENTS={
- "servicios":DEFAULT_KB[1].answer,
- "precios orientativos":DEFAULT_KB[2].answer,
- "ver demo onechat":DEFAULT_KB[3].answer,
- "quiero cotizar":DEFAULT_KB[2].answer,
- "hablar con el equipo por escrito":DEFAULT_KB[4].answer
+ "servicios":byKey("servicios"),
+ "precios orientativos":byKey("precios orientativos"),
+ "ver demo onechat":byKey("ver demo onechat"),
+ "quiero cotizar":byKey("quiero cotizar"),
+ "hablar con el equipo por escrito":byKey("hablar con el equipo por escrito")
 };
 function score(kb,text){
  const t=normalize(text),tt=new Set(tokens(text));
@@ -43,13 +33,13 @@ function localAnswer(kb,text){
  const chip=CHIP_INTENTS[normalize(text)];if(chip)return chip;
  const merged=[...(Array.isArray(kb)?kb:[]),...DEFAULT_KB];
  const r=score(merged,text);if(r.length)return r[0].answer;
- return "Eso no lo sé todavía y prefiero no inventarte una respuesta. Escríbenos a contacto@nibishilabs.com con tu negocio y necesidad, y nuestro equipo te responde por escrito.";
+ return "Esa no la tengo en mi información y prefiero no inventarte una respuesta. Cuéntame un poco más de lo que buscas y vemos si calza con lo que hacemos; y si es algo concreto, nuestro equipo te responde por escrito en contacto@nibishilabs.com.";
 }
 const api={normalize,guard,score,localAnswer,DEFAULT_KB,CHIP_INTENTS};
 if(typeof module!=="undefined"&&module.exports){module.exports=api;return;}
 root.NovaNibishi=api;
 const cfg=root.NOVA_NIBISHI_CONFIG||{};
-let kb=DEFAULT_KB;let sent=0;const session=(crypto.randomUUID?crypto.randomUUID():"s"+Date.now());
+let kb=DEFAULT_KB;let sent=0;const history=[];const session=(crypto.randomUUID?crypto.randomUUID():"s"+Date.now());
 const scriptSrc=(typeof document!=="undefined"&&document.currentScript&&document.currentScript.src)||"";
 function track(name){try{if(root.gtag)root.gtag("event",name,{event_category:"nova_nibishi"});}catch(e){}}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
@@ -62,7 +52,7 @@ async function init(){
  document.body.append(btn,panel);
  const log=panel.querySelector(".nova-log"),form=panel.querySelector("form"),input=panel.querySelector("input");
  function add(text,who){const m=el("div","nova-msg "+who,text);log.appendChild(m);log.scrollTop=log.scrollHeight;}
- add("Hola, soy Nova, asistente IA de Nibishi Labs. Puedo contarte servicios, precios orientativos, proceso y cómo sería un agente para tu negocio.","bot");
+ add("¡Hola! Soy Nova, la asistente IA de Nibishi Labs. Cuéntame qué necesitas o pregúntame lo que quieras: servicios, precios, la demo en vivo…","bot");
  ["Servicios","Precios orientativos","Ver demo ONEchat","Quiero cotizar","Hablar con el equipo por escrito"].forEach(ch=>{const b=el("button","nova-chip",ch);b.type="button";b.onclick=()=>ask(ch);panel.querySelector(".nova-chips").appendChild(b);});
  function toggle(open){panel.hidden=!open;btn.setAttribute("aria-expanded",String(open));if(open){track("chat_open");setTimeout(()=>input.focus(),30);}else btn.focus();}
  btn.onclick=()=>toggle(panel.hidden);panel.querySelector(".nova-close").onclick=()=>toggle(false);
@@ -70,13 +60,13 @@ async function init(){
  async function ask(text){
    text=String(text||"").trim().slice(0,600);if(!text)return;
    if(sent>=20){add("Alcanzaste el límite de esta sesión. Escríbenos a contacto@nibishilabs.com y seguimos por escrito.","bot");return;}
-   sent++;add(text,"user");track("chat_message");
-   if(cfg.mode==="preview-local"||!cfg.endpoint){add(localAnswer(kb,text),"bot");return;}
+   sent++;add(text,"user");track("chat_message");const typing=el("div","nova-msg bot nova-typing","Nova está escribiendo…");log.appendChild(typing);log.scrollTop=log.scrollHeight;const done=a=>{typing.remove();add(a,"bot");history.push({role:"user",content:text},{role:"assistant",content:a});};
+   if(cfg.mode==="preview-local"||!cfg.endpoint){done(localAnswer(kb,text));return;}
    try{
      const h={"Content-Type":"application/json"};if(cfg.anonKey){h["apikey"]=cfg.anonKey;h["Authorization"]="Bearer "+cfg.anonKey;}
-     const r=await fetch(cfg.endpoint,{method:"POST",headers:h,body:JSON.stringify({session_id:session,message:text})});
-     const d=await r.json();add(d.reply||localAnswer(kb,text),"bot");
-   }catch(e){add(localAnswer(kb,text),"bot");}
+     const r=await fetch(cfg.endpoint,{method:"POST",headers:h,body:JSON.stringify({session_id:session,message:text,history:history.slice(-6)})});
+     const d=await r.json();done(d.reply||localAnswer(kb,text));
+   }catch(e){done(localAnswer(kb,text));}
  }
  form.onsubmit=e=>{e.preventDefault();const v=input.value;input.value="";ask(v);};
 }
