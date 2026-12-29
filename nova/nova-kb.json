@@ -40,7 +40,7 @@
   ]
  },
  {
-  "answer": "Puedes probar el motor en vivo en https://getonechat.com, sala Ayuda, donde Nova atiende como anfitriona IA. Es una demostración real, no una maqueta.",
+  "answer": "Puedes probar el motor en vivo en https://getonechat.com, sala Ayuda, donde otra instancia de Nova atiende como anfitriona IA. Es una demostración real, no una maqueta.",
   "keys": [
    "demo",
    "probar",
@@ -179,7 +179,7 @@
    "onechat que es",
    "chat por salas"
   ],
-  "answer": "ONEchat es nuestro chat social por salas, como los de antes: entras, saludas y conversas con personas de verdad. Ahí atiendo en la sala Ayuda, así que puedes probarme en vivo en getonechat.com. ¿Quieres que te cuente qué más hace?"
+  "answer": "ONEchat es nuestro chat social por salas, como los de antes: entras, saludas y conversas con personas de verdad. Ahí atiende otra instancia de Nova en la sala Ayuda, así que puedes probar el motor en vivo en getonechat.com. ¿Quieres que te cuente qué más hace?"
  },
  {
   "keys": [
@@ -189,5 +189,16 @@
    "empresa"
   ],
   "answer": "Nibishi Labs es una empresa chilena de software e inteligencia artificial. Construimos agentes IA para negocios, plataformas web y herramientas pensadas para que la tecnología llegue a la mayoría, no solo a las grandes empresas. ¿Qué te gustaría resolver en tu negocio?"
+ },
+ {
+  "keys": [
+   "nova de onechat",
+   "son la misma",
+   "eres la misma",
+   "misma nova",
+   "instancias separadas",
+   "nova onechat y tu"
+  ],
+  "answer": "No exactamente: compartimos el mismo motor, pero somos instancias separadas. La Nova de ONEchat atiende la sala Ayuda con su información; yo atiendo Nibishi Labs con la mía. No compartimos conversaciones ni datos entre clientes. ¿Qué te gustaría resolver en tu negocio?"
  }
 ]
